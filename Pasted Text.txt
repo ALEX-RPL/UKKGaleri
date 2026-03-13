@@ -1,0 +1,1 @@
+ollama run kimi-k2.5:cloud
