@@ -20,8 +20,15 @@ class Photo extends Model
     public function album() { return $this->belongsTo(Album::class); }
     public function likes() { return $this->hasMany(Like::class); }
 
+    /**
+     * URL foto — jika filename dimulai http (dummy/external), pakai langsung.
+     * Jika lokal, pakai storage.
+     */
     public function getUrlAttribute(): string
     {
+        if (str_starts_with($this->filename, 'http')) {
+            return $this->filename;
+        }
         return asset('storage/photos/' . $this->filename);
     }
 
@@ -33,7 +40,6 @@ class Photo extends Model
         return $b . ' B';
     }
 
-    /** Cek apakah user ini sudah like — gunakan loaded relation bila tersedia */
     public function isLikedBy(?User $user): bool
     {
         if (!$user) return false;

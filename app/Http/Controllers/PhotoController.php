@@ -14,7 +14,7 @@ class PhotoController extends Controller
     public function index(Request $request)
     {
         $query = Auth::user()->photos()
-            ->with('album')
+            ->with(['album', 'user'])
             ->withCount('likes')
             ->latest();
 

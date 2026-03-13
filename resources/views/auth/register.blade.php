@@ -3,10 +3,9 @@
 @section('content')
 <div class="page-sm">
 <div class="card">
-  <p style="font-size:1.8rem;margin-bottom:.6rem">&#128247;</p>
+  <p style="font-size:1.75rem;margin-bottom:.55rem;line-height:1">📸</p>
   <h2 class="card-title">Buat akun baru</h2>
   <p class="card-sub">Bergabung dengan Lensify — simpan &amp; bagikan foto Anda</p>
-
   <form method="POST" action="{{ route('register') }}">
     @csrf
     <div class="fg">
@@ -30,11 +29,10 @@
         <input id="pwc" type="password" name="password_confirmation" placeholder="Ulangi">
       </div>
     </div>
-    <div style="margin-top:1.4rem">
+    <div style="margin-top:1.3rem">
       <button type="submit" class="btn btn-pri btn-full">Buat Akun Gratis</button>
     </div>
   </form>
-
   <div class="divider"></div>
   <div class="ffoot">Sudah punya akun? <a href="{{ route('login') }}">Masuk di sini</a></div>
 </div>

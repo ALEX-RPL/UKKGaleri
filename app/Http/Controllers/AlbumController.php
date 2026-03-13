@@ -33,7 +33,7 @@ class AlbumController extends Controller
     public function show(Album $album)
     {
         abort_unless($album->user_id === Auth::id(), 403);
-        $photos = $album->photos()->withCount('likes')->latest()->paginate(12);
+        $photos = $album->photos()->with('user')->withCount('likes')->latest()->paginate(12);
         return view('albums.show', compact('album', 'photos'));
     }
 
